@@ -46,19 +46,28 @@ As soon as the user chooses a topic:
 
 ## STEP 3 — Source Fetch, Audit, Calibrated ~8-Min Scripts & Exact Google Speech (`Elio`) Instructions
 Once the user selects the language(s):
-1. Create a clean project folder `projects/<case-slug>/`. First locate the cleanest raw/agency/FOIA bodycam upload for the chosen case (NEVER use a narrated competitor video as footage!):
+1. Create a clean project folder `projects/<case-slug>/`.
+   **HARD COPYRIGHT-FREE FOOTAGE RULE (ZERO COMPETITOR CLIPS!):**
+   - Viral videos from Step 1 are **TOPIC IDEAS ONLY** — NEVER download a competitor's narrated, captioned, or branded video as your footage!
+   - MUST find & use **100% copyright-free public-record / FOIA / official Police Department / Sheriff / State Patrol / Court raw unedited footage**:
    ```powershell
    python tools/find_viral_topics.py --find-raw "<case keywords>"
    ```
-   Then fetch the clean raw/agency bodycam source + transcript + 9-frame watermark scout sheet:
+   Then download the clean raw/official source + transcript + 9-frame watermark scout sheet:
    ```powershell
    python tools/fetch_source.py --project "<case-slug>" --url "<raw-bodycam-url>"
    ```
 2. **Visually inspect `projects/<case-slug>/scout_9frames.jpg`** via `read_file` to verify:
-   - Exact zero-watermark crop coordinates (keeping top-right `AXON` timestamp intact while removing 100% of any bottom/corner channel logos).
-   - Green-Dollar safety cuts (strictly note any nudity/flashing, explicit self-harm, or intro/outro voiceovers to exclude).
-3. Write **100% pure spoken narration script(s)** (ZERO headers, ZERO stage directions, ZERO private person names, present tense, short documentary sentences `avg 14–16 words`, `<= 1` hook question, 100% verified transcript facts, TTS-safe phonetic spellings for tricky place names, calibrated to **`~1,450–1,550 words` EN/ES & `~1,250–1,350 words` DE ≈ `~8 minutes` VO**; if multi-language, write **distinct narrative angles** per language for Anti-Reused protection!).
-   - Save clean `.txt` file(s) inside `projects/<case-slug>/scripts/` AND present them clearly in a user-facing Markdown artifact.
+   - 100% clean public-record footage (zero competitor voiceover/captions/logos; calculate exact top-anchored 16:9 crop to strip 100.0% of any corner badge while keeping authentic top-right `AXON` timestamp!).
+   - Green-Dollar safety cuts (strictly omit nudity/flashing, graphic gore, explicit self-harm dialogue, and intro/outro voiceovers).
+3. Write **100% pure spoken narration script(s)** matching our **EXACT ~8-Minute V6 Calibration**:
+   - **Exact Length Target (`12` tight paragraphs per language):**
+     - **English:** `1,450 – 1,550 words` (`~8,600 – 8,950 chars`) → **`~7m 50s – 8m 15s` VO**
+     - **Spanish:** `1,450 – 1,550 words` (`~8,600 – 8,950 chars`) → **`~7m 55s – 8m 20s` VO**
+     - **German:** `1,250 – 1,350 words` (`~8,600 – 8,950 chars`) → **`~7m 55s – 8m 20s` VO**
+   - **Strict Script Rules:** ZERO markdown headers/stage directions, ZERO private person names (especially minors — use roles like `the suspect`, `her daughter`, `her son-in-law`, `the officer`), **present tense**, short punchy documentary sentences (`avg 14–17 words`), **`<= 1` hook question**, 100% verified transcript facts ONLY, dates/numbers spelled out as words, and phonetic TTS-safe spellings for tricky local place names!
+   - If multi-language, write **3 distinct narrative angles** (EN: Chronological Escalation | ES: Two-Versions Clash | DE: Reverse-Mystery Police Procedure) for Anti-Reused safety.
+   - Save clean `.txt` file(s) inside `projects/<case-slug>/scripts/`, **MANDATORILY run `python tools/audit_scripts.py projects/<case-slug>/scripts/*.txt` until 100% `[PASS]`**, and present them in a clean user-facing Markdown artifact.
 4. **STOP and give the user these EXACT Google Speech (`Elio`) Voiceover Instructions:**
    - Tell the user to open **Google Speech / Google AI Studio Speech Generation** (`https://aistudio.google.com/generate-speech`).
    - Search and select voice name: **`Elio`**.
@@ -88,12 +97,15 @@ Execute the ENTIRE V6 VIP pipeline autonomously inside `projects/<case-slug>/` f
    - Extract crisp zero-watermark daylight stills from the bodycam for Polaroid profile cards.
    - Build localized card JSONs (strictly `<= 4.8s` each, ZERO private person names, ZERO pre-highlighted text, live animated yellow highlighter + dynamic red stamp slam, distinct spine colors per language!).
    - Render via GPU Chrome CDP (`node templates/render_v6_overlays.mjs <project-dir>`).
-4. **Build Floating VIP Outline Captions & GPU-Rendered V6 Master MP4(s):**
-   - Run `tools/v6_render_engine.py` using the project manifest:
-     - `0.00%` source watermark crop (distinct crop zooms & subtle color grades across EN/ES/DE!).
-     - `Body Cam Leak`-style Floating Outline Captions (`BorderStyle=1`, ZERO black box, `Montserrat Black`, **Vivid Red = Suspect / Pure White = Officer**, zero overlap, starred profanity, fully translated for ES/DE!).
-     - `8.4px` thin black horizontal scanline net on moving bodycam clips ONLY.
-     - **Whisper-Low Tactile Manila Foley SFX** (`volume=0.13–0.16` over `-18 LUFS` warm matte Foley — ZERO narrator disturbance!) + soft Cold Open/Date hits & whooshes + **`0%` background music**!
+4. **Build Floating VIP Outline Captions & GPU-Rendered V6 Master MP4(s) (100% Exact V6 Sample Look!):**
+   - Run `tools/v6_render_engine.py` using the project manifest — EVERY SINGLE ONE of these V6 locks is mandatory and non-negotiable:
+     - **100% Copyright-Free Public-Record Footage** with `0.00%` source watermark crop (distinct crop zooms & subtle color grades across EN/ES/DE!).
+     - **MANDATORY `8.4px` Thin Black Horizontal Scanline Net (`scanline_net_8_4px.png`, 12% opacity)** applied on **100% of moving bodycam footage** (Cold Open, Live Bodycam, AND Muted Narration B-roll — NEVER skipped!; `0%` over Manila folders & Date cards).
+     - **Explosive Cold Open** with top-left `● COMING UP` / `● A CONTINUACIÓN` / `● GLEICH ZU SEHEN` badge + soft sub-impacts, whooshes & suspense riser into the **Smooth Animated Glowing Red Date Card** (`2.5s`, `v6_date_reveal.html`).
+     - **True-3D Manila Case-File Folders** (`<= 4.8s` each, `v6_3d_manila_folder.html`, ZERO pre-highlighted text, LIVE yellow highlighter sweep + Red Rubber Stamp slam, darkened blurred background, branded with user's Channel Name).
+     - **Floating VIP Outline Captions (`Body Cam Leak` Style — ZERO Black Box!):** `Montserrat Black` `58px`, `BorderStyle=1` (`Outline=4.8`, `Shadow=2.6`, `MarginV=94`), **Vivid Red (`#FF3B30`) = Suspect / Pure White (`#FFFFFF`) = Officer**, zero overlap, starred profanity, fully translated for ES/DE!
+     - **Sleek Subtle Bottom-Center Channel Watermark** (`● C H A N N E L` or user's custom logo PNG at `Y=1028`, `~48%` opacity right below captions).
+     - **Whisper-Low Tactile Manila Foley SFX** (`paper_slide` `0.15`, `marker_drag` `0.13`, `rubber_stamp` `0.16`, `low_whoosh` `0.15` over `-18 LUFS` warm matte Foley — ~20 dB below VO, ZERO narrator disturbance!) + **`0%` background music ALWAYS**!
      - 2-pass linear broadcast mastering (`-14.5 LUFS / -1.0 dBTP`), asserting `A/V drift < 0.03s`.
 5. **Generate 2 Viral `1280×720` Thumbnails per Language:**
    - Run `python tools/make_thumbnails.py` (using **distinct Hero frames across EN/ES/DE**, Repo-DNA crisp white+yellow bold text or ultra-clean visual curiosity, red circle/arrow/REC options, zero names/cities, visually verified!).

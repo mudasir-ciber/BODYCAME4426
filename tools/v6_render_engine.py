@@ -137,7 +137,13 @@ def main():
     crop = M.get("crop", "crop=1568:882:176:0")
     grade = M.get("grade", "eq=contrast=1.03:saturation=1.05")
     base_vf = f"{crop},scale=1920:1080:flags=lanczos,unsharp=5:5:0.38:5:5:0.0,fps=30"
-    net_png = str(M["scanline_net"])
+    net_png = pathlib.Path(M.get("scanline_net") or (work / "scanline_net_8_4px.png"))
+    if not net_png.exists():
+        # MANDATORY 8.4px thin black scanline net — auto-generate so it can NEVER be skipped!
+        import make_assets
+        net_png.parent.mkdir(parents=True, exist_ok=True)
+        make_assets.make_scanline_net(net_png)
+    net_png = str(net_png)
     wm_png = str(M["watermark_png"])
     badge_png = str(M["coming_up_badge"])
 
