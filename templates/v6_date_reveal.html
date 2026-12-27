@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'FBIBlack'; src: url('../assets/fonts/Montserrat-Black.ttf') format('truetype'); }
+@font-face { font-family: 'FBIExtra'; src: url('../assets/fonts/Montserrat-ExtraBold.ttf') format('truetype'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+}
+#wrap {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.kicker {
+  font-family: 'FBIExtra', Arial, sans-serif;
+  font-size: 26px; letter-spacing: 8px; color: #ffffff;
+  text-transform: uppercase; opacity: 0;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.92);
+  margin-bottom: 14px;
+}
+.date-main {
+  font-family: 'FBIBlack', Arial, sans-serif;
+  font-size: 108px; line-height: 1.0; letter-spacing: 5px;
+  color: #ff3b30;
+  -webkit-text-stroke: 3px #140505;
+  text-shadow: 0 12px 34px rgba(0,0,0,0.95), 0 0 28px rgba(255,59,48,0.28);
+  opacity: 0;
+}
+.rule {
+  width: 0px; height: 6px; margin: 22px 0 20px 0;
+  background: linear-gradient(90deg, transparent, #ff3b30 20%, #ffffff 50%, #ff3b30 80%, transparent);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.85);
+}
+.loc {
+  font-family: 'FBIExtra', Arial, sans-serif;
+  font-size: 38px; letter-spacing: 6px; color: #f8fafc;
+  text-transform: uppercase;
+  text-shadow: 0 6px 22px rgba(0,0,0,0.96);
+  opacity: 0;
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="kicker" id="kicker">OFFICIAL BODYCAM RECORD</div>
+  <div class="date-main" id="dateMain">JUNE 20, 2025</div>
+  <div class="rule" id="rule"></div>
+  <div class="loc" id="loc">LOCATION • TIME</div>
+</div>
+<script>
+function easeOutCubic(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+function easeInCubic(x)  { x = Math.max(0, Math.min(1, x)); return x * x * x; }
+
+window.__loadDate = function(cfg) {
+  document.getElementById('kicker').textContent = cfg.kicker || 'OFFICIAL BODYCAM RECORD';
+  document.getElementById('dateMain').textContent = cfg.date || '';
+  document.getElementById('loc').textContent = cfg.location || '';
+  window.__renderAt(0, 0, 75);
+};
+
+window.__renderAt = function(t, frame, totalFrames) {
+  const dur = totalFrames / 30.0;
+  const wrap = document.getElementById('wrap');
+  const kicker = document.getElementById('kicker');
+  const dateMain = document.getElementById('dateMain');
+  const rule = document.getElementById('rule');
+  const loc = document.getElementById('loc');
+
+  let globalOp = 1.0, globalScale = 1.0;
+  if (t > dur - 0.35) {
+    const p = easeInCubic((t - (dur - 0.35)) / 0.35);
+    globalOp = 1.0 - p;
+    globalScale = 1.0 + 0.04 * p;
+  } else {
+    globalScale = 0.96 + 0.04 * Math.min(1, t / dur);
+  }
+  wrap.style.opacity = globalOp.toFixed(4);
+  wrap.style.transform = `scale(${globalScale.toFixed(4)})`;
+
+  const dp = easeOutCubic((t - 0.08) / 0.37);
+  dateMain.style.opacity = dp.toFixed(3);
+  dateMain.style.transform = `translateY(${((1 - dp) * 26).toFixed(1)}px)`;
+
+  const rp = easeOutCubic((t - 0.28) / 0.44);
+  rule.style.width = `${(rp * 720).toFixed(1)}px`;
+
+  const lp = easeOutCubic((t - 0.38) / 0.42);
+  kicker.style.opacity = (lp * 0.92).toFixed(3);
+  loc.style.opacity = lp.toFixed(3);
+  loc.style.transform = `translateY(${((1 - lp) * 16).toFixed(1)}px)`;
+};
+</script>
+</body>
+</html>

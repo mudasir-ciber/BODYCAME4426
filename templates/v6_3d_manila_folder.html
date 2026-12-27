@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'FBIBlack'; src: url('../assets/fonts/Montserrat-Black.ttf') format('truetype'); }
+@font-face { font-family: 'FBIExtra'; src: url('../assets/fonts/Montserrat-ExtraBold.ttf') format('truetype'); }
+@font-face { font-family: 'FBIBold';  src: url('../assets/fonts/Montserrat-ExtraBold.ttf') format('truetype'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 1480px;
+  font-family: 'FBIBold', Arial, sans-serif;
+}
+#stage {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.folder-wrap {
+  position: relative; width: 1460px; height: 860px; display: flex;
+}
+.folder-back {
+  position: absolute; top: 0; left: 26px; right: 0; bottom: 0;
+  background: linear-gradient(155deg, #e9dda9 0%, #ded096 100%);
+  border-radius: 16px 20px 20px 16px; border: 2px solid #b8a870;
+  box-shadow: 0 32px 48px rgba(0,0,0,0.72), 0 8px 18px rgba(0,0,0,0.45);
+}
+.folder-tab {
+  position: absolute; right: -56px; top: 240px; width: 62px; height: 340px;
+  background: linear-gradient(90deg, #e5d8a1 0%, #efe4b7 60%, #e4d69c 100%);
+  border: 2px solid #b8a870; border-left: none; border-radius: 0 18px 18px 0;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 8px 6px 16px rgba(0,0,0,0.30);
+}
+.tab-sticker {
+  width: 40px; height: 296px; background: #ffffff;
+  border: 1.5px solid #cfd3d9; border-left: 7px solid var(--spine, #1d4ed8); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+}
+.tab-text {
+  writing-mode: vertical-rl; font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 900; font-size: 13px; letter-spacing: 0.9px; white-space: nowrap; color: #11141a;
+}
+.folder-front {
+  position: relative; z-index: 2; width: 1410px; height: 860px;
+  background: radial-gradient(circle at 18% 15%, rgba(255,252,238,0.68), transparent 55%),
+              linear-gradient(165deg, #f8f1d5 0%, #f1e5bc 55%, #eadba9 100%);
+  border: 2.5px solid #c2b27c; border-radius: 14px 20px 20px 14px;
+  padding: 42px 64px 36px 64px; display: flex; flex-direction: column; overflow: hidden;
+}
+.paper-grain {
+  position: absolute; inset: 0; opacity: 0.14; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, rgba(120,104,68,0.12) 0px, rgba(120,104,68,0.12) 1px, transparent 1px, transparent 4px),
+                    repeating-linear-gradient(90deg, rgba(120,104,68,0.08) 0px, rgba(120,104,68,0.08) 1px, transparent 1px, transparent 5px);
+}
+.top-header {
+  position: relative; z-index: 3; display: flex; align-items: center; gap: 24px;
+  padding-bottom: 20px; border-bottom: 4px solid #1a1d24;
+}
+.seal { width: 96px; height: 96px; flex-shrink: 0; }
+.agency-mark { font-family: 'FBIBlack', Arial, sans-serif; font-size: 76px; line-height: 0.88; letter-spacing: -2px; color: #8f8a77; padding-right: 6px; }
+.title-col { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.ev-title { font-family: 'FBIBlack', Arial, sans-serif; font-size: 50px; line-height: 0.96; letter-spacing: 1.2px; color: #111318; }
+.case-row { display: flex; align-items: center; gap: 14px; }
+.case-lbl { font-family: 'FBIBlack', Arial, sans-serif; font-size: 22px; color: #161920; }
+.case-box {
+  background: #ffffff; border: 2.5px solid #4a4d55; padding: 4px 20px;
+  font-family: 'Consolas', monospace; font-size: 23px; font-weight: 900; letter-spacing: 1.4px; color: #111318; min-width: 310px;
+}
+.fields { position: relative; z-index: 3; margin-top: 28px; display: flex; flex-direction: column; gap: 24px; }
+.field-row { display: flex; align-items: baseline; gap: 22px; border-bottom: 2.5px solid #9e9472; padding-bottom: 12px; }
+.f-lbl { width: 310px; flex-shrink: 0; font-family: 'FBIBlack', Arial, sans-serif; font-size: 22px; color: #4f4a3c; text-transform: uppercase; }
+.f-val { font-family: 'FBIExtra', Arial, sans-serif; font-size: 33px; line-height: 1.24; color: #111318; min-width: 0; }
+.f-val.alert { color: #b91c1c; font-family: 'FBIBlack', Arial, sans-serif; font-size: 36px; }
+.hl-live {
+  background-image: linear-gradient(180deg, transparent 14%, rgba(255, 224, 51, 0.92) 14%, rgba(255, 224, 51, 0.92) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: var(--hl, 0%) 100%;
+  padding: 0 7px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.stamp {
+  position: absolute; z-index: 5; right: 74px; bottom: 184px;
+  border: 6px solid rgba(185, 28, 28, 0.90); color: rgba(185, 28, 28, 0.92);
+  font-family: 'FBIBlack', Arial, sans-serif; font-size: 34px; letter-spacing: 2.4px;
+  padding: 7px 22px; border-radius: 8px; text-transform: uppercase;
+  background: rgba(248, 241, 213, 0.42);
+  opacity: 0; transform: scale(2.4) rotate(-20deg);
+}
+.footer-bar { position: relative; z-index: 3; margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; padding-top: 12px; }
+.warning-txt { font-family: 'FBIExtra', Arial, sans-serif; font-size: 15px; line-height: 1.38; color: #2b2e35; max-width: 740px; text-transform: uppercase; }
+.barcode-box { background: #ffffff; border: 2px solid #8a8d94; border-radius: 8px; padding: 8px 18px 6px 18px; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,0.12); }
+.bc-hdr { font-family: 'FBIBlack', Arial, sans-serif; font-size: 14px; letter-spacing: 2.2px; color: #111318; margin-bottom: 3px; }
+.bc-num { font-family: 'Consolas', monospace; font-size: 13px; font-weight: 700; color: #222; letter-spacing: 2px; margin-top: 2px; }
+.body-split { position: relative; z-index: 3; margin-top: 26px; display: flex; gap: 44px; align-items: flex-start; }
+.photo-pin-wrap { position: relative; flex-shrink: 0; width: 380px; background: #ffffff; padding: 14px 14px 40px 14px; border: 2px solid #c7c3b5; box-shadow: 0 14px 26px rgba(0,0,0,0.28); transform: rotate(-1.5deg); }
+.photo-pin-wrap img { width: 348px; height: 385px; object-fit: cover; display: block; }
+.photo-cap { margin-top: 10px; font-family: 'Consolas', monospace; font-size: 16px; font-weight: 900; color: #181b22; text-align: center; }
+.paperclip { position: absolute; top: -24px; left: 36px; width: 42px; height: 86px; }
+.right-fields { flex: 1; display: flex; flex-direction: column; gap: 22px; padding-top: 6px; min-width: 0; }
+.p-name-tag { font-family: 'FBIBlack', Arial, sans-serif; font-size: 20px; letter-spacing: 1.3px; color: #b91c1c; text-transform: uppercase; }
+.p-name { font-family: 'FBIBlack', Arial, sans-serif; font-size: 52px; line-height: 0.98; color: #111318; margin-top: 4px; padding-bottom: 14px; border-bottom: 4px solid #b91c1c; }
+.p-row { border-bottom: 2.5px solid #9e9472; padding-bottom: 10px; }
+.p-lbl { font-family: 'FBIBlack', Arial, sans-serif; font-size: 19px; color: #544e3f; text-transform: uppercase; margin-bottom: 5px; }
+.p-val { font-family: 'FBIExtra', Arial, sans-serif; font-size: 30px; color: #111318; line-height: 1.22; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="folder-wrap">
+    <div class="folder-back"></div>
+    <div class="folder-tab"><div class="tab-sticker"><div class="tab-text" id="tabTxt"></div></div></div>
+    <div class="folder-front">
+      <div class="paper-grain"></div>
+      <div class="top-header">
+        <svg class="seal" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#22252c" stroke-width="3.5" stroke-dasharray="4 3"/>
+          <circle cx="60" cy="60" r="49" fill="#f5eed4" stroke="#22252c" stroke-width="3.2"/>
+          <circle cx="60" cy="60" r="39" fill="none" stroke="#22252c" stroke-width="1.6"/>
+          <circle cx="60" cy="60" r="28" fill="none" stroke="#22252c" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>
+          <path d="M60 36 L65.5 51 L81 51 L68.5 60 L73 75 L60 66 L47 75 L51.5 60 L39 51 L54.5 51 Z" fill="#22252c"/>
+          <path id="topArc" d="M 19,60 A 41,41 0 1,1 101,60" fill="none"/>
+          <path id="botArc" d="M 101,60 A 41,41 0 1,1 19,60" fill="none"/>
+          <text font-family="Arial" font-weight="900" font-size="8.0" fill="#22252c" letter-spacing="1.6"><textPath id="sealTop" href="#topArc" startOffset="50%" text-anchor="middle">OFFICIAL POLICE RECORD</textPath></text>
+          <text font-family="Arial" font-weight="900" font-size="7.6" fill="#22252c" letter-spacing="1.5"><textPath id="sealBot" href="#botArc" startOffset="50%" text-anchor="middle">PUBLIC CASE FILE</textPath></text>
+        </svg>
+        <div class="agency-mark" id="agencyMark">PD</div>
+        <div class="title-col">
+          <div class="ev-title" id="docTitle">EVIDENCE RECORD</div>
+          <div class="case-row"><div class="case-lbl" id="caseLbl">CASE NO.</div><div class="case-box" id="caseNo">PD-2025-0001</div></div>
+        </div>
+      </div>
+      <div id="bodySlot"></div>
+      <div class="stamp" id="stampEl"></div>
+      <div class="footer-bar">
+        <div class="warning-txt" id="footerTxt"></div>
+        <div class="barcode-box">
+          <div class="bc-hdr" id="bcHdr">EVIDENCE</div>
+          <svg width="236" height="32" viewBox="0 0 260 36" xmlns="http://www.w3.org/2000/svg"><g fill="#111318">
+            <rect x="4" y="0" width="4" height="36"/><rect x="11" y="0" width="2" height="36"/><rect x="16" y="0" width="6" height="36"/>
+            <rect x="26" y="0" width="3" height="36"/><rect x="33" y="0" width="2" height="36"/><rect x="38" y="0" width="5" height="36"/>
+            <rect x="47" y="0" width="2" height="36"/><rect x="52" y="0" width="7" height="36"/><rect x="63" y="0" width="3" height="36"/>
+            <rect x="70" y="0" width="2" height="36"/><rect x="76" y="0" width="5" height="36"/><rect x="85" y="0" width="3" height="36"/>
+            <rect x="92" y="0" width="6" height="36"/><rect x="102" y="0" width="2" height="36"/><rect x="108" y="0" width="4" height="36"/>
+            <rect x="116" y="0" width="2" height="36"/><rect x="122" y="0" width="7" height="36"/><rect x="133" y="0" width="3" height="36"/>
+            <rect x="140" y="0" width="2" height="36"/><rect x="146" y="0" width="5" height="36"/><rect x="155" y="0" width="2" height="36"/>
+            <rect x="161" y="0" width="6" height="36"/><rect x="171" y="0" width="3" height="36"/><rect x="178" y="0" width="4" height="36"/>
+            <rect x="186" y="0" width="2" height="36"/><rect x="192" y="0" width="6" height="36"/><rect x="202" y="0" width="3" height="36"/>
+            <rect x="209" y="0" width="2" height="36"/><rect x="215" y="0" width="5" height="36"/><rect x="224" y="0" width="3" height="36"/>
+            <rect x="231" y="0" width="6" height="36"/><rect x="241" y="0" width="2" height="36"/><rect x="247" y="0" width="5" height="36"/>
+          </g></svg>
+          <div class="bc-num">84231110</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PAPERCLIP = `<svg class="paperclip" viewBox="0 0 42 86" xmlns="http://www.w3.org/2000/svg"><path d="M12 24 L12 64 C12 75 30 75 30 64 L30 16 C30 6 16 6 16 16 L16 56 C16 62 24 62 24 56 L24 24" fill="none" stroke="#525866" stroke-width="5.5" stroke-linecap="round"/><path d="M12 24 L12 64 C12 75 30 75 30 64 L30 16 C30 6 16 6 16 16 L16 56 C16 62 24 62 24 56 L24 24" fill="none" stroke="#c2cad6" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+let CFG = null;
+function easeOutCubic(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+function easeInCubic(x)  { x = Math.max(0, Math.min(1, x)); return x * x * x; }
+
+window.__loadCard = function(cfg) {
+  CFG = cfg;
+  document.documentElement.style.setProperty('--spine', cfg.spine || '#1d4ed8');
+  document.getElementById('tabTxt').textContent = cfg.tab || 'CASE FILE';
+  document.getElementById('sealTop').textContent = cfg.sealTop || 'OFFICIAL POLICE RECORD';
+  document.getElementById('sealBot').textContent = cfg.sealBot || 'PUBLIC CASE FILE';
+  document.getElementById('agencyMark').textContent = cfg.agency || 'PD';
+  document.getElementById('docTitle').textContent = cfg.title || 'EVIDENCE RECORD';
+  document.getElementById('caseLbl').textContent = cfg.caseLbl || 'CASE NO.';
+  document.getElementById('caseNo').textContent = cfg.caseNo || 'PD-2025-0001';
+  document.getElementById('footerTxt').textContent = cfg.footer || '';
+  document.getElementById('bcHdr').textContent = cfg.bcHdr || 'EVIDENCE';
+
+  const st = document.getElementById('stampEl');
+  if (cfg.stamp) { st.style.display = 'block'; st.textContent = cfg.stamp; }
+  else { st.style.display = 'none'; }
+
+  const slot = document.getElementById('bodySlot');
+  if (cfg.kind === 'profile') {
+    const rows = cfg.rows.map(r => `<div class="p-row"><div class="p-lbl">${r[0]}</div><div class="p-val">${r[1]}</div></div>`).join('');
+    slot.innerHTML = `<div class="body-split">
+      <div class="photo-pin-wrap">${PAPERCLIP}<img src="${cfg.photo}"/><div class="photo-cap">${cfg.photoCap || ''}</div></div>
+      <div class="right-fields">
+        <div><div class="p-name-tag">${cfg.tag || ''}</div><div class="p-name">${cfg.name || ''}</div></div>
+        ${rows}
+      </div></div>`;
+  } else {
+    const rows = cfg.rows.map(r => `<div class="field-row"><div class="f-lbl">${r[0]}</div><div class="f-val ${r[2]||''}">${r[1]}</div></div>`).join('');
+    slot.innerHTML = `<div class="fields">${rows}</div>`;
+  }
+  window.__renderAt(0, 0, 144);
+};
+
+window.__renderAt = function(t, frame, totalFrames) {
+  const dur = totalFrames / 30.0;
+  const stage = document.getElementById('stage');
+
+  let ty = 0, tz = 0, rx = 0, ry = 0, rz = -0.5, sc = 1.0, op = 1.0;
+  if (t < 0.55) {
+    const p = easeOutCubic(t / 0.55);
+    ty = (1 - p) * 115;
+    tz = (1 - p) * -170;
+    rx = (1 - p) * 18;
+    ry = (1 - p) * -10;
+    rz = -0.5 + (1 - p) * 2.4;
+    sc = 0.90 + 0.10 * p;
+    op = Math.min(1.0, t / 0.24);
+  } else if (t > dur - 0.45) {
+    const p = easeInCubic((t - (dur - 0.45)) / 0.45);
+    ty = p * 95;
+    tz = p * -140;
+    rx = p * -14;
+    ry = p * 7;
+    sc = 1.0 - 0.08 * p;
+    op = 1.0 - p;
+  } else {
+    const w = (t - 0.55);
+    ry = Math.sin(w * 1.15) * 1.45;
+    rx = Math.cos(w * 0.95) * 0.75;
+    ty = Math.sin(w * 1.35) * 3.5;
+  }
+  stage.style.opacity = op.toFixed(4);
+  stage.style.transform = `translate3d(0px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+
+  const hlP = t < 0.65 ? 0 : easeOutCubic((t - 0.65) / 0.70);
+  document.querySelectorAll('.hl-live').forEach(el => {
+    el.style.setProperty('--hl', (hlP * 100).toFixed(2) + '%');
+  });
+
+  const st = document.getElementById('stampEl');
+  if (CFG && CFG.stamp) {
+    if (t < 1.48) {
+      st.style.opacity = '0';
+      st.style.transform = 'scale(2.4) rotate(-20deg)';
+    } else {
+      const sp = easeOutCubic((t - 1.48) / 0.22);
+      const s = 2.35 - 1.35 * sp;
+      const rot = -20 + 10 * sp;
+      st.style.opacity = Math.min(1.0, (t - 1.48) / 0.10).toFixed(3);
+      st.style.transform = `scale(${s.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+    }
+  }
+};
+</script>
+</body>
+</html>

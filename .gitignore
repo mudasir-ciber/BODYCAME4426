@@ -1,0 +1,15 @@
+projects/
+.venv/
+__pycache__/
+*.pyc
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+!assets/sfx/*.wav
+*.part
+*.ytdl
+.DS_Store
+Thumbs.db
+gpu_profile.json
