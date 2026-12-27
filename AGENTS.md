@@ -13,7 +13,7 @@ You are operating Mudasir's **BODYCAME4426 V6 VIP Bodycam Documentary Studio**.
    python tools/setup_env.py
    ```
    *(This auto-checks Python, FFmpeg, Node.js, Chrome, installs missing Python packages from `requirements.txt`, detects GPU via `tools/gpu_detect.py`, and generates the 8 royalty-free studio Foley SFX WAVs in `assets/sfx/`.)*
-2. Read `docs/STYLE_BIBLE_V6.md` and `docs/ELIO_VOICE_PROMPT.txt` silently so all locked V6 VIP rules are in context.
+2. Read `docs/STYLE_BIBLE_V6.md`, `docs/VIRAL_PLAYBOOK.md`, and `docs/ELIO_VOICE_PROMPT.txt` silently so all locked V6 VIP rules, viral title/thumbnail formulas, and voice instructions are in context.
 3. **STOP and ask ONLY this exact clean opening question** (do NOT overwhelm the user with walls of text!):
    > **"Setup complete aur studio ready hai! Kya main Bodycam niche mein current viral topics find karoon?"**
    *(Wait for the user to reply "Yes" / "Haan" — OR if they already paste a YouTube link directly, proceed straight to Step 2.)*
@@ -46,7 +46,11 @@ As soon as the user chooses a topic:
 
 ## STEP 3 — Source Fetch, Audit, Calibrated ~8-Min Scripts & Exact Google Speech (`Elio`) Instructions
 Once the user selects the language(s):
-1. Create a clean project folder `projects/<case-slug>/` and fetch the clean raw/agency bodycam source + transcript + 9-frame watermark scout sheet:
+1. Create a clean project folder `projects/<case-slug>/`. First locate the cleanest raw/agency/FOIA bodycam upload for the chosen case (NEVER use a narrated competitor video as footage!):
+   ```powershell
+   python tools/find_viral_topics.py --find-raw "<case keywords>"
+   ```
+   Then fetch the clean raw/agency bodycam source + transcript + 9-frame watermark scout sheet:
    ```powershell
    python tools/fetch_source.py --project "<case-slug>" --url "<raw-bodycam-url>"
    ```
