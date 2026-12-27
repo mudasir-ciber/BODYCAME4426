@@ -33,6 +33,7 @@ def draw_outlined_text(dr, xy, text, font, fill, stroke_w=10):
 
 def render_thumb(cfg):
     raw_jpg = pathlib.Path(cfg["out"]).with_suffix(".raw.jpg")
+    raw_jpg.parent.mkdir(parents=True, exist_ok=True)
     extract_frame(cfg["video"], cfg["sec"], cfg.get("crop", "crop=1568:882:176:0"), raw_jpg)
     im = Image.open(raw_jpg).convert("RGB")
     raw_jpg.unlink(missing_ok=True)
